@@ -322,9 +322,10 @@ footer .credits{max-width:80ch}
       </div>
       <div class="field"><fieldset><legend>Your ski rental</legend>
         <div class="seg">
-          <label><input type="radio" name="gear" value="65" checked><span>Sport, Epic price · $65</span></label>
-          <label><input type="radio" name="gear" value="81"><span>Sport, regular · $81</span></label>
-          <label><input type="radio" name="gear" value="120"><span>Demo skis · ~$120</span></label>
+          <label><input type="radio" name="gear" value="65" checked><span>Sport, rewards · $65</span></label>
+          <label><input type="radio" name="gear" value="90"><span>Demo, rewards · $90</span></label>
+          <label><input type="radio" name="gear" value="81"><span>Sport, online · $81</span></label>
+          <label><input type="radio" name="gear" value="113"><span>Demo, online · $113</span></label>
           <label><input type="radio" name="gear" value="0"><span>Own gear</span></label>
         </div></fieldset></div>
       <div class="field">
@@ -348,22 +349,22 @@ footer .credits{max-width:80ch}
   <div class="grid">
     <div class="head">
       <h2 id="ski-h" class="rise">Passes and rentals</h2>
-      <p class="rise" style="--i:1">One $122 Epic Day Pass each. Rentals run $65–120 depending on the skis.</p>
+      <p class="rise" style="--i:1">One $122 Epic Day Pass each. Rentals are $65 (Sport) or $90 (Demo) at the rewards price.</p>
     </div>
     <div class="tbl rise" style="--i:2">
       <table class="prices">
         <thead><tr><th scope="col">One adult, Saturday Jan 2</th><th scope="col" class="n">Lift</th><th scope="col" class="n">Gear</th><th scope="col" class="n">Total</th></tr></thead>
         <tbody>
-          <tr class="pick"><td><b>Hunter, rent at the lifts</b><small>Our plan. Epic rewards price on the Sport package.</small></td><td class="n">$122</td><td class="n">$65</td><td class="n"><b>$187</b></td></tr>
+          <tr class="pick"><td><b>Hunter, Sport, rewards price</b><small>Our plan. Book online with your Epic pass linked.</small></td><td class="n">$122</td><td class="n">$65</td><td class="n"><b>$187</b></td></tr>
           <tr><td>Hunter, Snow Bird shop<small>7451 Main St. *Plus tax. Helmet included. Carry skis to the lift; back by 5 p.m.</small></td><td class="n">$122</td><td class="n">$51*</td><td class="n">~$177</td></tr>
-          <tr><td>Hunter, Sport without Epic discount<small>The regular online price.</small></td><td class="n">$122</td><td class="n">$81</td><td class="n">$203</td></tr>
-          <tr><td>Hunter, demo skis<small>Higher-end skis. Price is approximate.</small></td><td class="n">$122</td><td class="n">~$120</td><td class="n">~$242</td></tr>
+          <tr><td>Hunter, Sport, online price<small>Without the rewards discount. Walk-in costs more.</small></td><td class="n">$122</td><td class="n">$81</td><td class="n">$203</td></tr>
+          <tr><td>Hunter, demo skis, rewards price<small>Higher-end skis. $113 online without rewards, $123 walk-in.</small></td><td class="n">$122</td><td class="n">$90</td><td class="n">$212</td></tr>
           <tr><td>Belleayre instead<small>Quieter, smaller mountain. Its own ticket, not Epic. Gear back by 4 p.m.</small></td><td class="n">$122</td><td class="n">$73</td><td class="n">$195</td></tr>
         </tbody>
       </table>
       <ul class="facts">
-        <li><b>Everyone buys their own Epic Day Pass.</b> It also gives each person 20% off rentals and resort food.</li>
-        <li><b>Demo skis run about $120.</b> They're better skis than the Sport package. Ask whether the Sport skis are twin tips. If they are, the $65 package is the cheaper pick for the park.</li>
+        <li><b>Everyone buys their own Epic Day Pass.</b> It also gets each person the rewards price on rentals and 20% off resort food.</li>
+        <li><b>Demo skis are $90 with the rewards price</b> ($113 online, $123 walk-in). They're better skis than the Sport package. Ask whether the Sport skis are twin tips. If they are, the $65 package is the cheaper pick for the park.</li>
         <li><b>Vermont is an option on the same pass.</b> The Epic Day Pass also covers Mount Snow, about 4½–5 hours away. If we stay farther north, it works best to drive up Friday night.</li>
         <li><b>No lessons.</b> Beginners stay on the greens near the base. Hunter has terrain parks for anyone who wants jumps.</li>
       </ul>
@@ -521,7 +522,7 @@ document.documentElement.classList.add('js');
   const $ = id => document.getElementById(id);
   const usd = n => '$' + Math.round(n).toLocaleString('en-US');
   const val = n => { const c = f.querySelector('input[name="'+n+'"]:checked'); return Number(c.value); };
-  const gearName = {65:'Rental, Sport package (Epic price)', 81:'Rental, Sport package', 120:'Rental, demo skis', 0:'Own gear'};
+  const gearName = {65:'Rental, Sport (rewards price)', 90:'Rental, Demo (rewards price)', 81:'Rental, Sport (online price)', 113:'Rental, Demo (online price)', 0:'Own gear'};
   let last = null;
   function calc(people, cabin, car, food, toll, gear, lunch){
     const carBase = car*2, cover = 70, fees = Math.round((carBase+cover)*0.25), fuel = 57;
