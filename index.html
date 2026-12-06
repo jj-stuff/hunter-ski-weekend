@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hunter ski weekend · Jan 2–3, 2027</title>
+<meta name="description" content="Five friends, one ski day at Hunter Mountain, one night in a cabin. Plan, costs and checklist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e5e1d8; --surface:#dad5ca; --surface-2:#cfc9bc;
+  --ink:#2a1d17; --muted:#5e4f46; --accent:#456f3a; --accent-deep:#36592d; --accent-ink:#fff;
+  --bone-soft:#c9bfb2;
+  --step-small:clamp(.875rem,.85rem + .1vw,.9375rem);
+  --step-body:clamp(1.0625rem,1rem + .25vw,1.1875rem);
+  --step-lead:clamp(1.25rem,1.1rem + .7vw,1.625rem);
+  --step-head:clamp(2.75rem,1.6rem + 4.6vw,5.5rem);
+  --m:clamp(20px,3.2vw,40px);
+  --display:"Bebas Neue",Impact,sans-serif;
+  --text:"EB Garamond",Garamond,Georgia,serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--step-body)/1.5 var(--text);font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:#fff}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+img{display:block;max-width:100%;height:auto}
+.num{font-variant-numeric:lining-nums tabular-nums}
+h1,h2,h3{margin:0;font-weight:400}
+h2{font:400 var(--step-head)/.9 var(--display);letter-spacing:-.01em;text-transform:uppercase}
+h3{font:600 var(--step-lead)/1.2 var(--text)}
+p{margin:0}
+.wrap{padding-inline:var(--m)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,28px)}
+section{padding-block:clamp(96px,12vw,176px)}
+.note{font-size:var(--step-small);color:var(--muted)}
+figure{margin:0}
+figcaption{font-size:var(--step-small);color:var(--muted);margin-top:10px}
+
+/* ---------- hero ---------- */
+.hero{background:var(--ink);color:var(--bg);min-height:100svh;padding:20px;display:grid;grid-template-columns:47% 1fr;position:relative;overflow:hidden}
+.hero-photo{position:relative;height:calc(100svh - 40px);min-height:560px}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 85%}
+.hero nav{position:absolute;top:28px;right:var(--m);display:flex;gap:clamp(14px,2vw,28px);font-size:1rem;font-weight:500;z-index:3}
+.hero nav a{text-decoration:none;color:var(--bg)}
+.hero nav a:hover{text-decoration:underline}
+.hero nav a.go{background:var(--accent);color:#fff;padding:8px 16px;margin-top:-8px}
+.hero-copy{align-self:center;padding:0 var(--m) 0 clamp(24px,4vw,64px);max-width:34em;margin-bottom:24vh}
+.hero-copy p{font-size:var(--step-lead);line-height:1.3}
+.hero-copy .when{font-size:var(--step-body);color:var(--bone-soft);margin-top:20px}
+.hero-copy .cost{margin-top:28px;font-size:var(--step-lead)}
+.hero-copy .cost b{font-weight:500;background:var(--accent);color:#fff;padding:0 .2em}
+h1.name{position:absolute;left:calc(20px + 47% + clamp(24px,4vw,64px));bottom:20px;z-index:2;font:400 19vw/.74 var(--display);letter-spacing:-.02em;color:var(--bg);white-space:nowrap;margin:0}
+h1.name span{display:block}
+h1.name .sub{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- plan ---------- */
+.plan .head{grid-column:1/-1;margin-bottom:clamp(40px,5vw,72px);display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.plan .head p{max-width:46ch;font-size:var(--step-lead);line-height:1.3}
+.day{grid-column:span 4}
+.day h3{margin-bottom:18px}
+.day ol{list-style:none;margin:0;padding:0}
+.day li{display:grid;grid-template-columns:6.2em 1fr;gap:12px;padding:12px 0}
+.day li+li{margin-top:2px}
+.day time{font-weight:600;font-variant-numeric:lining-nums tabular-nums}
+.day li span small{display:block;color:var(--muted);font-size:var(--step-small);margin-top:2px}
+.plan figure{grid-column:span 4}
+.plan figure img{aspect-ratio:4/5;object-fit:cover;width:100%}
+
+/* ---------- cost ---------- */
+.cost-sec{background:var(--surface)}
+.cost-sec .head{grid-column:1/7;margin-bottom:48px}
+.cost-sec .head p{margin-top:20px;max-width:44ch}
+.controls{grid-column:1/7;display:grid;gap:28px;align-content:start}
+.field label,.field legend{display:block;font-weight:600;margin-bottom:10px;padding:0}
+.field fieldset{border:0;margin:0;padding:0;min-width:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{margin:0;font-weight:400;cursor:pointer}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;padding:10px 16px;background:var(--bg);transition:background .2s var(--ease),color .2s var(--ease),transform .15s var(--ease)}
+.seg label:hover span{background:#efebe3}
+.seg label:active span{transform:scale(.97)}
+.seg input:checked+span{background:var(--ink);color:var(--bg)}
+.seg input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.range{display:flex;align-items:center;gap:16px}
+.range output{min-width:4.5em;font-weight:600;font-variant-numeric:lining-nums tabular-nums}
+input[type=range]{flex:1;accent-color:var(--accent);height:28px}
+.result{grid-column:8/13;grid-row:1/span 2;background:var(--accent);color:#fff;padding:clamp(24px,3vw,40px);align-self:start}
+.result .big{font:400 clamp(5rem,3rem + 7vw,9rem)/.85 var(--display);letter-spacing:-.01em;margin:6px 0 10px}
+.result .each{font-size:var(--step-lead)}
+.result table{width:100%;border-collapse:collapse;margin-top:28px;font-size:var(--step-small)}
+.result td{padding:7px 0;vertical-align:top;border-top:1px solid rgba(255,255,255,.22)}
+.result td:last-child{text-align:right;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;padding-left:12px}
+.result tr.sub td{font-weight:600;border-top-color:rgba(255,255,255,.5)}
+.result .group{margin-top:16px;font-size:var(--step-small);color:#dfe9da}
+.result .who{margin-top:18px;font-size:var(--step-small);color:#eef4ea}
+
+/* ---------- ski ---------- */
+.ski .head{grid-column:1/6}
+.ski .head p{margin-top:20px;font-size:var(--step-lead);line-height:1.3}
+.ski figure{grid-column:1/6;margin-top:48px}
+.ski figure img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.ski .tbl{grid-column:7/13}
+table.prices{width:100%;border-collapse:collapse}
+table.prices th{font:400 var(--step-small)/1.3 var(--text);color:var(--muted);text-align:left;padding:0 0 10px}
+table.prices td{padding:16px 0;border-top:1px solid var(--surface-2);vertical-align:top}
+table.prices td.n,table.prices th.n{text-align:right;font-variant-numeric:lining-nums tabular-nums;padding-left:14px;white-space:nowrap}
+table.prices tr.pick td{background:var(--surface)}
+table.prices tr.pick td:first-child{padding-left:14px}
+table.prices tr.pick td:last-child{padding-right:14px}
+table.prices small{display:block;color:var(--muted);font-size:var(--step-small);margin-top:2px}
+.ski ul.facts{margin:36px 0 0;padding:0;list-style:none;display:grid;gap:14px}
+.ski ul.facts li{padding-left:22px;position:relative}
+.ski ul.facts li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;background:var(--accent)}
+
+/* ---------- cabin ---------- */
+.cabin{background:var(--ink);color:var(--bg)}
+.cabin .head{grid-column:1/-1;margin-bottom:56px}
+.cabin .opt{grid-column:span 4}
+.cabin .opt .price{font:400 clamp(3.5rem,2.5rem + 3vw,5.5rem)/.9 var(--display);margin:14px 0 6px}
+.cabin .opt p{color:var(--bone-soft)}
+.cabin .opt ul{margin:16px 0 0;padding:0;list-style:none}
+.cabin .opt li{padding:6px 0}
+.cabin .opt a{display:inline-block;margin-top:18px;color:var(--bg)}
+.cabin figure{grid-column:span 4}
+.cabin figure img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.cabin figcaption{color:var(--bone-soft)}
+
+/* ---------- checklist ---------- */
+.list .col{grid-column:1/8;container-type:inline-size}
+.list .giant{font:400 21cqw/.8 var(--display);letter-spacing:-.02em;margin:0 0 20px;text-transform:uppercase}
+.list aside{grid-column:9/13;align-self:end}
+.list aside img{aspect-ratio:3/4;object-fit:cover;width:100%}
+details.bar{background:var(--surface);margin-bottom:6px}
+details.bar summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:58px;padding:0 20px;font-weight:600}
+details.bar summary::-webkit-details-marker{display:none}
+details.bar summary .count{font-weight:400;color:var(--muted);font-size:var(--step-small);margin-left:auto;margin-right:16px;font-variant-numeric:lining-nums tabular-nums}
+details.bar summary .pm{width:14px;height:14px;position:relative;flex:none}
+details.bar summary .pm::before,details.bar summary .pm::after{content:"";position:absolute;background:var(--ink);left:0;top:6px;width:14px;height:2px;transition:transform .3s var(--ease)}
+details.bar summary .pm::after{transform:rotate(90deg)}
+details.bar[open] summary .pm::after{transform:rotate(0)}
+details.bar summary:hover{background:var(--surface-2)}
+.items{padding:4px 20px 18px;display:grid;gap:2px}
+.items label{display:flex;gap:14px;align-items:flex-start;padding:8px 0;cursor:pointer}
+.items input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--accent);flex:none}
+.items input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+.items small{display:block;color:var(--muted);font-size:var(--step-small)}
+
+/* ---------- faq ---------- */
+.faq{background:var(--surface)}
+.qa{grid-column:1/-1;display:grid;grid-template-columns:subgrid;padding-block:clamp(28px,3.5vw,44px)}
+.qa:first-child{padding-top:0}
+.qa h3,.qa .h{grid-column:1/7;font:500 clamp(1.625rem,1.2rem + 1.4vw,2.5rem)/1.1 var(--text);letter-spacing:-.01em}
+.qa .h{color:var(--muted)}
+.qa div{grid-column:8/13;max-width:42ch}
+.qa div p+p{margin-top:10px}
+
+/* ---------- footer ---------- */
+footer{background:var(--ink);color:var(--bg);padding:clamp(72px,9vw,120px) var(--m) 32px;overflow:hidden}
+footer .mark{font:400 clamp(120px,27vw,460px)/.8 var(--display);letter-spacing:-.02em;margin:0 0 56px;white-space:nowrap}
+footer .row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,28px)}
+footer .places{grid-column:1/6;font-size:clamp(1.5rem,1.2rem + 1vw,2.125rem);line-height:1.25}
+footer .places a{color:#a9c79c;text-decoration:none;display:block}
+footer .places a:hover{text-decoration:underline}
+footer .src{grid-column:7/13;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 24px;font-size:var(--step-small);align-content:start}
+footer .src a{color:var(--bg)}
+footer .legal{margin-top:72px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:var(--step-small);color:var(--bone-soft)}
+footer .legal a{color:var(--bone-soft)}
+footer .credits{max-width:80ch}
+
+/* ---------- motion ---------- */
+.js .rise{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0) * 75ms)}
+.js .rise.in{opacity:1;transform:none}
+.js h1.name{transform:scale(.9);transform-origin:100% 100%;opacity:0;transition:transform 1.4s var(--ease),opacity .9s var(--ease)}
+.js h1.name.in{transform:none;opacity:1}
+.hero-photo img{animation:drift 30s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.07) translateY(-1.5%)}}
+.result .big{transition:transform .35s var(--ease)}
+.result .big.bump{transform:scale(1.04)}
+@media (prefers-reduced-motion:reduce){
+  .js .rise,.js h1.name{opacity:1;transform:none;transition:none}
+  .hero-photo img{animation:none}
+  .result .big{transition:none}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- tablet ---------- */
+@media (max-width:1024px){
+  .day{grid-column:span 6}
+  .plan figure{grid-column:1/-1;margin-top:40px}
+  .plan figure img{aspect-ratio:16/9}
+  .cost-sec .head,.controls{grid-column:1/-1}
+  .result{grid-column:1/-1;grid-row:auto;order:-1;margin:0 0 40px}
+  .cost-sec .head{order:-2}
+  .ski .head,.ski figure,.ski .tbl{grid-column:1/-1}
+  .ski .tbl{margin-top:48px}
+  .cabin .opt{grid-column:span 6}
+  .cabin figure{grid-column:1/-1;margin-top:40px}
+  .cabin figure img{aspect-ratio:16/9}
+  .list .col{grid-column:1/-1}
+  .list aside{grid-column:1/-1;margin-top:40px}
+  .list aside img{aspect-ratio:16/9}
+  .qa h3,.qa .h{grid-column:1/-1}
+  .qa div{grid-column:1/-1;margin-top:12px;max-width:60ch}
+  footer .places,footer .src{grid-column:1/-1}
+  footer .src{margin-top:40px}
+}
+/* ---------- phone ---------- */
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding:12px;min-height:auto}
+  .hero-photo{height:44svh;min-height:300px}
+  .hero nav{top:24px;right:24px;left:24px;justify-content:space-between}
+  .hero nav a:not(.go){display:none}
+  .hero nav a.first{display:inline;background:var(--ink);padding:8px 14px;margin-top:-8px}
+  h1.name{position:relative;left:auto;bottom:auto;order:-1;margin:28px 8px 0;font-size:38vw}
+  .hero{display:flex;flex-direction:column}
+  .hero-photo{order:-2}
+  .hero-copy{padding:24px 8px 36px;margin:0;max-width:none}
+  .day{grid-column:1/-1}
+  .day+.day{margin-top:40px}
+  .cabin .opt{grid-column:1/-1}
+  .cabin .opt+.opt{margin-top:48px}
+  .seg span{padding:10px 14px}
+  footer .src{grid-template-columns:1fr 1fr}
+}
+@media print{
+  .js .rise,.js h1.name{opacity:1;transform:none}
+  .hero{min-height:auto}
+  .result{position:static}
+  details.bar{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-photo">
+    <img src="assets/a-tree-covered-mountainside-in-the-catskills.jpg" width="2048" height="1366" alt="A Catskills mountainside of bare trees dusted with snow, its top lost in cloud" fetchpriority="high">
+  </div>
+  <nav aria-label="Sections">
+    <a class="first" href="#plan">Plan</a>
+    <a href="#ski">Passes</a>
+    <a href="#pack">Checklist</a>
+    <a class="go" href="#cost">Cost per person</a>
+  </nav>
+  <div class="hero-copy">
+    <p class="rise">Five of us, one ski day at Hunter Mountain, one night in a cabin nearby, back in the city Sunday night.</p>
+    <p class="when rise" style="--i:1">Saturday January 2 to Sunday January 3, 2027 · rental car from Hertz in Manhattan</p>
+    <p class="cost rise" style="--i:2">Plan on about <b class="num" data-hero-total>$388</b>&nbsp;each.</p>
+  </div>
+  <h1 class="name"><span>Hunter</span><span class="sub">Hunter Mountain ski weekend, January 2–3, 2027</span></h1>
+</header>
+
+<main>
+
+<section id="plan" class="plan wrap" aria-labelledby="plan-h">
+  <div class="grid">
+    <div class="head">
+      <h2 id="plan-h" class="rise">The plan</h2>
+      <p class="rise" style="--i:1">Saturday is the ski day. Sunday is free until the car goes back at night.</p>
+    </div>
+    <div class="day rise" style="--i:2">
+      <h3>Saturday, Jan 2</h3>
+      <ol>
+        <li><time>6:45</time><span>Meet at the Hertz pickup<small>An Upper West Side location is recommended. It’s closest to the George Washington Bridge.</small></span></li>
+        <li><time>7:00</time><span>Pick up the car, drive north<small>George Washington Bridge, Palisades Pkwy, I-87. About 2½–3 hours.</small></span></li>
+        <li><time>10:00</time><span>Hunter: pick up rentals, boots on</span></li>
+        <li><time>10:30</time><span>Ski until the lifts close, around 4<small>Packed lunch from the car, or a counter lunch with the pass discount.</small></span></li>
+        <li><time>4:30</time><span>Groceries, then check in to the cabin</span></li>
+        <li><time>7:00</time><span>Cook dinner at the cabin</span></li>
+      </ol>
+    </div>
+    <div class="day rise" style="--i:3">
+      <h3>Sunday, Jan 3 · free day</h3>
+      <ol>
+        <li><time>9–10</time><span>Wake up whenever, breakfast at the cabin</span></li>
+        <li><time>11:00</time><span>Check out<small>Ask the host about a noon late checkout.</small></span></li>
+        <li><time>Afternoon</time><span>Hike or explore nearby, pick on the day<small>Kaaterskill Falls, North–South Lake, Overlook Mountain fire tower, or lunch and a walk in Woodstock. Trails can be icy in January, so bring traction spikes if you have them.</small></span></li>
+        <li><time>7:00</time><span>Start driving back<small>About 2½–3 hours. Gas is prepaid, so no stop at the pump.</small></span></li>
+        <li><time>9:00</time><span>Car back at Hertz<small>The reservation ends at 10 p.m. Aim for 9 to leave a buffer. Stay above 60th St to avoid the congestion charge.</small></span></li>
+      </ol>
+    </div>
+    <figure class="rise" style="--i:4">
+      <img src="assets/ny-214-mountainous-scene.jpg" width="1600" height="1200" alt="A straight two-lane road running toward snow-streaked Catskills ridges under a blue sky" loading="lazy" decoding="async">
+      <figcaption>Route 214 heading into the Catskills, near Hunter.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="cost" class="cost-sec wrap" aria-labelledby="cost-h">
+  <div class="grid">
+    <div class="head">
+      <h2 id="cost-h" class="rise">What it costs</h2>
+      <p class="rise" style="--i:1">Change anything below and the split updates. The cabin, car, gas, tolls and groceries are split evenly. Everyone pays for their own pass, rental and resort lunch.</p>
+    </div>
+
+    <form class="controls rise" style="--i:2" id="calc" onsubmit="return false">
+      <div class="field"><fieldset><legend>How many people</legend>
+        <div class="seg">
+          <label><input type="radio" name="people" value="4"><span>4</span></label>
+          <label><input type="radio" name="people" value="5" checked><span>5</span></label>
+          <label><input type="radio" name="people" value="6"><span>6</span></label>
+          <label><input type="radio" name="people" value="7"><span>7</span></label>
+          <label><input type="radio" name="people" value="8"><span>8</span></label>
+        </div></fieldset></div>
+      <div class="field">
+        <label for="cabin">Cabin, one night with Airbnb fees</label>
+        <div class="range"><input id="cabin" type="range" min="300" max="700" step="10" value="440"><output for="cabin" id="cabinOut" class="num">$440</output></div>
+      </div>
+      <div class="field">
+        <label for="car">Rental car, price per day</label>
+        <div class="range"><input id="car" type="range" min="40" max="140" step="5" value="55"><output for="car" id="carOut" class="num">$55</output></div>
+      </div>
+      <div class="field">
+        <label for="food">Groceries for the group</label>
+        <div class="range"><input id="food" type="range" min="60" max="200" step="10" value="100"><output for="food" id="foodOut" class="num">$100</output></div>
+      </div>
+      <div class="field"><fieldset><legend>Your ski rental</legend>
+        <div class="seg">
+          <label><input type="radio" name="gear" value="65" checked><span>Sport, Epic price · $65</span></label>
+          <label><input type="radio" name="gear" value="81"><span>Sport, regular · $81</span></label>
+          <label><input type="radio" name="gear" value="120"><span>Demo skis · ~$120</span></label>
+          <label><input type="radio" name="gear" value="0"><span>Own gear</span></label>
+        </div></fieldset></div>
+      <div class="field">
+        <label for="lunch">Your lunch at the resort</label>
+        <div class="range"><input id="lunch" type="range" min="0" max="50" step="5" value="25"><output for="lunch" id="lunchOut" class="num">$25</output></div>
+      </div>
+    </form>
+
+    <div class="result rise" style="--i:3" aria-live="polite">
+      <div class="big num" id="each">$388</div>
+      <div class="each">per person</div>
+      <div class="group" id="group">$1,940 for the group of 5</div>
+      <table><tbody id="rows"><tr><td>Turn on JavaScript to see the breakdown.</td><td></td></tr></tbody></table>
+      <p class="who" id="cabins"></p>
+      <p class="who">Not included: a Hertz young-driver fee if the driver is under 25, and any Airbnb tax added at checkout. The Sunday hike is free.</p>
+    </div>
+  </div>
+</section>
+
+<section id="ski" class="ski wrap" aria-labelledby="ski-h">
+  <div class="grid">
+    <div class="head">
+      <h2 id="ski-h" class="rise">Passes and rentals</h2>
+      <p class="rise" style="--i:1">One $122 Epic Day Pass each. Rentals run $65–120 depending on the skis.</p>
+    </div>
+    <div class="tbl rise" style="--i:2">
+      <table class="prices">
+        <thead><tr><th scope="col">One adult, Saturday Jan 2</th><th scope="col" class="n">Lift</th><th scope="col" class="n">Gear</th><th scope="col" class="n">Total</th></tr></thead>
+        <tbody>
+          <tr class="pick"><td><b>Hunter, rent at the lifts</b><small>Our plan. Epic rewards price on the Sport package.</small></td><td class="n">$122</td><td class="n">$65</td><td class="n"><b>$187</b></td></tr>
+          <tr><td>Hunter, Snow Bird shop<small>7451 Main St. *Plus tax. Helmet included. Carry skis to the lift; back by 5 p.m.</small></td><td class="n">$122</td><td class="n">$51*</td><td class="n">~$177</td></tr>
+          <tr><td>Hunter, Sport without Epic discount<small>The regular online price.</small></td><td class="n">$122</td><td class="n">$81</td><td class="n">$203</td></tr>
+          <tr><td>Hunter, demo skis<small>Higher-end skis. Price is approximate.</small></td><td class="n">$122</td><td class="n">~$120</td><td class="n">~$242</td></tr>
+          <tr><td>Belleayre instead<small>Quieter, smaller mountain. Its own ticket, not Epic. Gear back by 4 p.m.</small></td><td class="n">$122</td><td class="n">$73</td><td class="n">$195</td></tr>
+        </tbody>
+      </table>
+      <ul class="facts">
+        <li><b>Everyone buys their own Epic Day Pass.</b> It also gives each person 20% off rentals and resort food.</li>
+        <li><b>Demo skis run about $120.</b> They're better skis than the Sport package. Ask whether the Sport skis are twin tips. If they are, the $65 package is the cheaper pick for the park.</li>
+        <li><b>Vermont is an option on the same pass.</b> The Epic Day Pass also covers Mount Snow, about 4½–5 hours away. If we stay farther north, it works best to drive up Friday night.</li>
+        <li><b>No lessons.</b> Beginners stay on the greens near the base. Hunter has terrain parks for anyone who wants jumps.</li>
+      </ul>
+    </div>
+    <figure class="rise" style="--i:3">
+      <img src="assets/skiers-on-chairlift.jpg" width="1024" height="768" alt="Three skiers and snowboarders in bright jackets riding a chairlift up a groomed slope" loading="lazy" decoding="async">
+      <figcaption>Riding the chair.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="pack" class="list wrap" aria-labelledby="pack-h">
+  <div class="grid">
+    <div class="col">
+      <h2 id="pack-h" class="giant rise">Checklist</h2>
+      <p class="note rise" style="--i:1">Ticks are saved in this browser, so you can check things off as you go.</p>
+      <div style="height:20px"></div>
+
+      <details class="bar rise" style="--i:2" open>
+        <summary>Book before we go<span class="count" data-count></span><span class="pm" aria-hidden="true"></span></summary>
+        <div class="items">
+          <label><input type="checkbox" data-k="b1"><span>Each person buys an Epic Day Pass for Hunter, Jan 2<small>$122. Hunter's site listed Dec 6 as the deadline for this price.</small></span></label>
+          <label><input type="checkbox" data-k="b2"><span>Book the cabin</span></label>
+          <label><input type="checkbox" data-k="b3"><span>Reserve the Hertz car online<small>An Upper West Side location is recommended.</small></span></label>
+          <label><input type="checkbox" data-k="b4"><span>Add damage waiver (LDW) and liability cover (LIS) to the quote</span></label>
+          <label><input type="checkbox" data-k="b5"><span>Add prepaid fuel when reserving online</span></label>
+          <label><input type="checkbox" data-k="b6"><span>Reserve rentals online with your Epic pass</span></label>
+          <label><input type="checkbox" data-k="b7"><span>Decide who fronts shared costs and set up the split</span></label>
+        </div>
+      </details>
+
+      <details class="bar rise" style="--i:3">
+        <summary>Wear and bring to ski<span class="count" data-count></span><span class="pm" aria-hidden="true"></span></summary>
+        <div class="items">
+          <label><input type="checkbox" data-k="w1"><span>Goggles</span></label>
+          <label><input type="checkbox" data-k="w2"><span>Ski jacket</span></label>
+          <label><input type="checkbox" data-k="w3"><span>Ski pants</span></label>
+          <label><input type="checkbox" data-k="w4"><span>Base layers, no cotton</span></label>
+          <label><input type="checkbox" data-k="w5"><span>Ski socks, one pair, thin not thick</span></label>
+          <label><input type="checkbox" data-k="w6"><span>Waterproof gloves</span></label>
+          <label><input type="checkbox" data-k="w7"><span>Neck warmer or buff</span></label>
+          <label><input type="checkbox" data-k="w8"><span>Sunscreen</span></label>
+          <label><input type="checkbox" data-k="w9"><span>Lip balm</span></label>
+          <label><input type="checkbox" data-k="w10"><span>Water bottle</span></label>
+        </div>
+      </details>
+
+      <details class="bar rise" style="--i:4">
+        <summary>Overnight bag<span class="count" data-count></span><span class="pm" aria-hidden="true"></span></summary>
+        <div class="items">
+          <label><input type="checkbox" data-k="o1"><span>Dry shoes for after skiing</span></label>
+          <label><input type="checkbox" data-k="o2"><span>Change of clothes</span></label>
+          <label><input type="checkbox" data-k="o3"><span>Toiletries and towel if the listing doesn't include one</span></label>
+          <label><input type="checkbox" data-k="o4"><span>Phone charger</span></label>
+          <label><input type="checkbox" data-k="o5"><span>ID and the card used for your pass</span></label>
+        </div>
+      </details>
+
+      <details class="bar rise" style="--i:5">
+        <summary>Groceries, about $100<span class="count" data-count></span><span class="pm" aria-hidden="true"></span></summary>
+        <div class="items">
+          <label><input type="checkbox" data-k="g1"><span>Sandwich stuff for Saturday lunch<small>Bread, deli meat, cheese. Pack it in the car before leaving.</small></span></label>
+          <label><input type="checkbox" data-k="g2"><span>Snacks for the slopes<small>Granola bars, trail mix, chocolate.</small></span></label>
+          <label><input type="checkbox" data-k="g3"><span>Dinner for five<small>Pasta and sauce, or hot dogs and burgers if the cabin has a grill.</small></span></label>
+          <label><input type="checkbox" data-k="g4"><span>Breakfast<small>Eggs, bread, butter, fruit.</small></span></label>
+          <label><input type="checkbox" data-k="g5"><span>Coffee</span></label>
+          <label><input type="checkbox" data-k="g6"><span>Drinks</span></label>
+        </div>
+      </details>
+
+      <details class="bar rise" style="--i:6">
+        <summary>At the Hertz counter<span class="count" data-count></span><span class="pm" aria-hidden="true"></span></summary>
+        <div class="items">
+          <label><input type="checkbox" data-k="h1"><span>Confirm LDW and LIS are both on the contract</span></label>
+          <label><input type="checkbox" data-k="h2"><span>Check that prepaid fuel is on the contract. We return it at any fuel level.</span></label>
+          <label><input type="checkbox" data-k="h4"><span>Photograph every side of the car before leaving</span></label>
+          <label><input type="checkbox" data-k="h5"><span>Confirm the 10 p.m. Sunday return, and how to drop off if the office is closed</span></label>
+        </div>
+      </details>
+    </div>
+    <aside class="rise" style="--i:3">
+      <figure>
+        <img src="assets/hunter-mountain-2.jpg" width="1024" height="768" alt="A sunny snowy trail on Hunter Mountain with a trail marker on a birch tree" loading="lazy" decoding="async">
+        <figcaption>A marked trail on Hunter Mountain after snowfall.</figcaption>
+      </figure>
+    </aside>
+  </div>
+</section>
+
+<section id="questions" class="faq wrap" aria-labelledby="faq-h">
+  <div class="grid">
+    <div class="qa"><h2 id="faq-h" class="h">Questions</h2></div>
+    <div class="qa rise">
+      <h3>If we prepay gas, do we still refill it?</h3>
+      <div><p>No. You hand it back at any level and Hertz keeps whatever is left.</p><p>We'll burn about 11 of the 15 gallons, roughly $41 of gas. The full tank is about $57, so skipping the pump costs about $3 each. If you don't prepay and return it low, Hertz charges its refuel rate, which can be around $10 a gallon.</p></div>
+    </div>
+    <div class="qa rise">
+      <h3>Why are there tolls at all?</h3>
+      <div><p>The fast route is the George Washington Bridge, then the Palisades Parkway (free), then the New York State Thruway (I-87) to exit 20 or 21. The last stretch on Routes 23A and 214 is free.</p><p>The Thruway charges by distance, about $5 each way. The bridge is free leaving the city and about $22 coming back. That's about $32 in real tolls. Hertz adds about $14 for each day the car goes through a toll, and we do both days, so the total comes to about $60.</p><p>We just drive through and Hertz bills the tolls to the card afterward, usually within a few weeks. Route 9W would skip the Thruway, but it adds about half an hour each way, so it isn't worth it.</p></div>
+    </div>
+    <div class="qa rise">
+      <h3>Why are car costs counted twice?</h3>
+      <div><p>Hertz bills per 24 hours. Saturday 7 a.m. to Sunday 10 p.m. is more than 24 hours, so the car, cover and fees count as two days.</p><p>The 25% for taxes and fees is an estimate: Manhattan pickups pay sales tax, a state rental-car tax and small Hertz fees. The Hertz checkout page shows the exact total. Use that number instead.</p></div>
+    </div>
+    <div class="qa rise">
+      <h3>Do we need both kinds of Hertz cover?</h3>
+      <div><p>Yes, budgeted at $35 a day. LDW covers damage to the rental car. LIS covers us if we hurt someone or damage their car. Ask for both on the same quote.</p></div>
+    </div>
+    <div class="qa rise">
+      <h3>What does resort food cost?</h3>
+      <div><p>Budgeted at $25 a person for a counter lunch. With an Epic pass it's 20% off, and one person can pay for the table. Packing sandwiches is cheaper and faster.</p></div>
+    </div>
+    <div class="qa rise">
+      <h3>Hunter or Belleayre?</h3>
+      <div><p>Hunter. It costs about the same and is livelier, and it's on the Epic pass. Belleayre is quieter and smaller, with its own $122 ticket and $73 rentals.</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="row">
+    <div class="places">
+      <a href="https://www.huntermtn.com/plan-your-trip/lift-access/tickets.aspx?startDate=01%2F02%2F2027&amp;numberOfDays=1">Hunter lift tickets</a>
+      <a href="https://www.huntermtn.com/rentals">Hunter rentals</a>
+      <a href="https://www.hertz.com">Hertz</a>
+    </div>
+    <div class="src">
+      <a href="https://snowbirdskishop.com/rental-rates/">Snow Bird rental rates</a>
+      <a href="https://www.belleayre.com/tickets/lift-tickets/">Belleayre tickets</a>
+      <a href="https://www.hertz.com/us/en/products-and-services/value-added-services/united-states/plate-pass">Hertz PlatePass</a>
+      <a href="https://platepass.com/faq">PlatePass fees</a>
+      <a href="https://www.panynj.gov/bridges-tunnels/en/tolls.html">George Washington Bridge tolls</a>
+      <a href="https://www.hertz.com/us/en/blog/resources/refueling-your-rental-car">Hertz fuel options</a>
+      <a href="https://www.huntermtn.com/plan-your-trip/epic-mountain-rewards.aspx">Epic Mountain Rewards at Hunter</a>
+    </div>
+  </div>
+  <div class="legal">
+    <p class="credits">Prices checked late November to December 6, 2026; confirm before booking. Photos: “A tree-covered mountainside in the Catskills” by Chuck Grimmett, CC0. “NY 214 mountainous scene” by Mitchazenia, CC BY-SA 3.0. “Skiers on chairlift” by MarkBuckawicki, CC0. “Hunter Mountain” via Flickr, CC BY 2.0. Via Wikimedia Commons and Openverse.</p>
+    <a href="#top" onclick="window.scrollTo({top:0});return false">Back to top</a>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  // entrances
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12, rootMargin:'0px 0px -5% 0px'});
+  document.querySelectorAll('.rise').forEach(el => io.observe(el));
+  requestAnimationFrame(() => setTimeout(() => document.querySelector('h1.name').classList.add('in'), 60));
+
+  // calculator
+  const f = document.getElementById('calc');
+  const $ = id => document.getElementById(id);
+  const usd = n => '$' + Math.round(n).toLocaleString('en-US');
+  const val = n => { const c = f.querySelector('input[name="'+n+'"]:checked'); return Number(c.value); };
+  const gearName = {65:'Rental, Sport package (Epic price)', 81:'Rental, Sport package', 120:'Rental, demo skis', 0:'Own gear'};
+  let last = null;
+  function calc(people, cabin, car, food, toll, gear, lunch){
+    const carBase = car*2, cover = 70, fees = Math.round((carBase+cover)*0.25), fuel = 57;
+    const shared = cabin + carBase + cover + fees + fuel + toll + food;
+    const own = 122 + gear + lunch;
+    return {carBase, cover, fees, fuel, shared, own, each: shared/people + own};
+  }
+  function update(){
+    const people = val('people'), gear = val('gear'), toll = 60;
+    const cabin = Number($('cabin').value), car = Number($('car').value), food = Number($('food').value), lunch = Number($('lunch').value);
+    $('cabinOut').textContent = usd(cabin); $('carOut').textContent = usd(car); $('foodOut').textContent = usd(food); $('lunchOut').textContent = usd(lunch);
+    const c = calc(people, cabin, car, food, toll, gear, lunch);
+    const rows = [
+      ['Cabin, 1 night', cabin],
+      ['Rental car, 2 days × ' + usd(car), c.carBase],
+      ['Damage + liability cover, 2 days × $35', c.cover],
+      ['Car taxes and fees, about 25%', c.fees],
+      ['Prepaid full tank', c.fuel],
+      ['Tolls, billed by Hertz', toll],
+      ['Groceries', food],
+      ['Shared, split ' + people + ' ways', c.shared/people, 1],
+      ['Epic Day Pass', 122],
+      [gearName[gear], gear],
+      ['Lunch at the resort', lunch],
+      ['Your own', c.own, 1]
+    ];
+    $('rows').innerHTML = rows.map(r => '<tr'+(r[2]?' class="sub"':'')+'><td>'+r[0]+'</td><td>'+usd(r[1])+'</td></tr>').join('');
+    $('cabins').textContent = 'By cabin price, everything else as set: ' + [400,500,600].map(x => usd(x) + ' cabin = ' + usd(calc(people, x, car, food, toll, gear, lunch).each) + ' each').join(' · ') + '.';
+    const t = usd(c.each);
+    $('each').textContent = t;
+    $('group').textContent = usd(c.each*people) + ' for the group of ' + people;
+    if (last !== null && last !== t) { const b = $('each'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); setTimeout(()=>b.classList.remove('bump'),350); }
+    last = t;
+  }
+  f.addEventListener('input', update); f.addEventListener('change', update); update();
+  const hero = document.querySelector('[data-hero-total]'); if (hero) hero.textContent = $('each').textContent;
+
+  // checklist persistence + counts
+  const KEY = 'hunter-2027-checks';
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) {}
+  const boxes = document.querySelectorAll('.items input[type=checkbox]');
+  function counts(){
+    document.querySelectorAll('details.bar').forEach(d => {
+      const all = d.querySelectorAll('input'), done = d.querySelectorAll('input:checked');
+      d.querySelector('[data-count]').textContent = done.length + ' of ' + all.length;
+    });
+  }
+  boxes.forEach(b => {
+    b.checked = !!saved[b.dataset.k];
+    b.addEventListener('change', () => { saved[b.dataset.k] = b.checked; try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {} counts(); });
+  });
+  counts();
+})();
+</script>
+</body>
+</html>
