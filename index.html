@@ -251,7 +251,7 @@ footer .credits{max-width:80ch}
   <div class="hero-copy">
     <p class="rise">Five of us, one ski day at Hunter Mountain, one night in a cabin nearby, back in the city Sunday night.</p>
     <p class="when rise" style="--i:1">Saturday January 2 to Sunday January 3, 2027 · rental car from Hertz in Manhattan</p>
-    <p class="cost rise" style="--i:2">Plan on about <b class="num" data-hero-total>$388</b>&nbsp;each.</p>
+    <p class="cost rise" style="--i:2">Plan on about <b class="num" data-hero-total>$376</b>&nbsp;each.</p>
   </div>
   <h1 class="name"><span>Hunter</span><span class="sub">Hunter Mountain ski weekend, January 2–3, 2027</span></h1>
 </header>
@@ -296,7 +296,7 @@ footer .credits{max-width:80ch}
   <div class="grid">
     <div class="head">
       <h2 id="cost-h" class="rise">What it costs</h2>
-      <p class="rise" style="--i:1">Change anything below and the split updates. The cabin, car, gas, tolls and groceries are split evenly. Everyone pays for their own pass, rental and resort lunch.</p>
+      <p class="rise" style="--i:1">The cabin is fixed at $379. Change anything else below and the split updates. The cabin, car, gas, tolls and groceries are split evenly. Everyone pays for their own pass, rental and resort lunch.</p>
     </div>
 
     <form class="controls rise" style="--i:2" id="calc" onsubmit="return false">
@@ -309,8 +309,8 @@ footer .credits{max-width:80ch}
           <label><input type="radio" name="people" value="8"><span>8</span></label>
         </div></fieldset></div>
       <div class="field">
-        <label for="cabin">Cabin, one night with Airbnb fees</label>
-        <div class="range"><input id="cabin" type="range" min="300" max="700" step="10" value="440"><output for="cabin" id="cabinOut" class="num">$440</output></div>
+        <label for="cabin">Cabin, one night with Airbnb fees (booked)</label>
+        <div class="range"><input id="cabin" type="hidden" value="379"><output for="cabin" id="cabinOut" class="num">$379</output></div>
       </div>
       <div class="field">
         <label for="car">Rental car, price per day</label>
@@ -335,9 +335,9 @@ footer .credits{max-width:80ch}
     </form>
 
     <div class="result rise" style="--i:3" aria-live="polite">
-      <div class="big num" id="each">$388</div>
+      <div class="big num" id="each">$376</div>
       <div class="each">per person</div>
-      <div class="group" id="group">$1,940 for the group of 5</div>
+      <div class="group" id="group">$1,881 for the group of 5</div>
       <table><tbody id="rows"><tr><td>Turn on JavaScript to see the breakdown.</td><td></td></tr></tbody></table>
       <p class="who" id="cabins"></p>
       <p class="who">Not included: a Hertz young-driver fee if the driver is under 25, and any Airbnb tax added at checkout. The Sunday hike is free.</p>
@@ -550,7 +550,6 @@ document.documentElement.classList.add('js');
       ['Your own', c.own, 1]
     ];
     $('rows').innerHTML = rows.map(r => '<tr'+(r[2]?' class="sub"':'')+'><td>'+r[0]+'</td><td>'+usd(r[1])+'</td></tr>').join('');
-    $('cabins').textContent = 'By cabin price, everything else as set: ' + [400,500,600].map(x => usd(x) + ' cabin = ' + usd(calc(people, x, car, food, toll, gear, lunch).each) + ' each').join(' · ') + '.';
     const t = usd(c.each);
     $('each').textContent = t;
     $('group').textContent = usd(c.each*people) + ' for the group of ' + people;
